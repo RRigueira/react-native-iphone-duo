@@ -189,6 +189,8 @@ Not implemented. Every call returns the inert defaults.
 ## Known gaps
 
 - Only verified on the iPhone Duo **simulator**, not on a physical device.
+- Not checked on a physical Duo: whether an occlusion's `active` flag turns on while a camera is in use.
+- Not checked on a physical Duo: whether a flat hinge reads 180°.
 - Right-to-left: Apple says bars stay on the same hardware side; the `left` / `right` mapping here is not verified in RTL.
 - No Android implementation, no example app.
 
