@@ -82,6 +82,16 @@ describe('with the native module', () => {
     });
   });
 
+  it('does not infer the display from the hinge', () => {
+    for (const hingeStatus of ['closed', 'fullyOpen', 'partiallyOpen']) {
+      const { duo } = _load({
+        getState: () => ({ ...RAW, hingeStatus }),
+        onChange: jest.fn(),
+      });
+      expect(duo.getState().display).toBeNull();
+    }
+  });
+
   it('maps unknown strings to safe values', () => {
     const { duo } = _load({
       getState: () => ({

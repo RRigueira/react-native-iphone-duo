@@ -16,6 +16,7 @@ const DEFAULT_STATE = {
   verticalBarEdge: 'unspecified',
   hingeStatus: 'unknown',
   hingeAngle: 0,
+  display: null,
   regions: [],
   foldOrientation: null,
 };
