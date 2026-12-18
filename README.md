@@ -182,7 +182,7 @@ Not implemented. Every call returns the inert defaults.
 
 ## Requirements
 
-- **New Architecture (TurboModule) required.** Developed and tested with React Native **0.88** and Expo SDK **58**; older versions are untested.
+- **New Architecture (TurboModule) required.** Developed and tested with React Native **0.89** and Expo SDK **58**; older versions are untested.
 - **iOS 27.1 or later** for the signals. The iOS 27.1 calls are compiled behind a header check and an availability check; building against an older Xcode SDK has not been tested.
 - **Expo Go is not supported**: use a development build or a bare native project.
 
