@@ -54,6 +54,59 @@ function getFoldOrientation(region) {
   return region.frame.width > region.frame.height ? 'horizontal' : 'vertical';
 }
 
+// Same rules as src/layout.ts. `leading` stays on the left.
+function getDuoLayout(state, windowSize) {
+  const edge = state.verticalBarEdge;
+  const fold = state.regions.find((region) => region.kind === 'division' && region.active);
+  let occlusionToClear = null;
+  let foldSide = null;
+
+  if (
+    (edge === 'leading' || edge === 'trailing') &&
+    windowSize.width > 0 &&
+    windowSize.height > 0
+  ) {
+    let lowestBottom = -Infinity;
+    for (const region of state.regions) {
+      if (region.kind !== 'occlusion' || !region.active) {
+        continue;
+      }
+      const frame = region.frame;
+      const onBar = edge === 'leading' ? frame.x : windowSize.width - (frame.x + frame.width);
+      const opposite = edge === 'leading' ? windowSize.width - (frame.x + frame.width) : frame.x;
+      const top = frame.y;
+      const bottomInset = windowSize.height - (frame.y + frame.height);
+      if (!(onBar <= opposite && onBar <= top && onBar <= bottomInset)) {
+        continue;
+      }
+      const bottom = frame.y + frame.height;
+      if (occlusionToClear == null || bottom > lowestBottom) {
+        occlusionToClear = region;
+        lowestBottom = bottom;
+      }
+    }
+  }
+
+  if (
+    state.foldOrientation != null &&
+    fold != null &&
+    windowSize.width > 0 &&
+    windowSize.height > 0
+  ) {
+    if (state.foldOrientation === 'vertical') {
+      const left = fold.frame.x;
+      const right = windowSize.width - (fold.frame.x + fold.frame.width);
+      foldSide = right > left ? 'right' : 'left';
+    } else {
+      const above = fold.frame.y;
+      const below = windowSize.height - (fold.frame.y + fold.frame.height);
+      foldSide = below > above ? 'below' : 'above';
+    }
+  }
+
+  return { occlusionToClear, foldSide };
+}
+
 function _activeFold(regions, hingeStatus) {
   if (hingeStatus !== 'partiallyOpen') {
     return null;
@@ -92,6 +145,7 @@ module.exports = {
   useVerticalBarSide,
   useFoldRegion,
   getFoldOrientation,
+  getDuoLayout,
   __setState,
   __reset,
 };
