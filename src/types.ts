@@ -10,6 +10,9 @@ export type FoldOrientation = 'vertical' | 'horizontal';
 
 export type ReservedRegionKind = 'occlusion' | 'division';
 
+/** The root-view edge an occlusion sits on. A corner prefers top, then bottom, then leading. */
+export type RootEdge = 'top' | 'bottom' | 'leading' | 'trailing';
+
 export type ReservedRegion = {
   kind: ReservedRegionKind;
   // Points, relative to the app's root view. Already includes the margins, so
@@ -17,6 +20,8 @@ export type ReservedRegion = {
   frame: { x: number; y: number; width: number; height: number };
   margins: { top: number; left: number; bottom: number; right: number };
   active: boolean;
+  /** Null for a fold, and when the native value is missing or not one of the four edges. */
+  edge: RootEdge | null;
 };
 
 export type DuoState = {

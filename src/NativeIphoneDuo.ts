@@ -14,6 +14,7 @@ export type NativeReservedRegion = {
   marginBottom: number;
   marginRight: number;
   active: boolean;
+  edge?: string | null;
 };
 
 export type NativeDuoState = {

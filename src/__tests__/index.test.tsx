@@ -79,7 +79,27 @@ describe('with the native module', () => {
       active: true,
       frame: { x: 300, width: 40 },
       margins: { left: 8, right: 8 },
+      edge: null,
     });
+    expect(state.regions[1]?.edge).toBeNull();
+  });
+
+  it('keeps a known occlusion edge and drops any other', () => {
+    const { duo } = _load({
+      getState: () => ({
+        ...RAW,
+        regions: [
+          { ...RAW.regions[0], edge: 'trailing' },
+          { ...RAW.regions[1], edge: 'bottom' },
+          { ...RAW.regions[1], edge: 'corner' },
+        ],
+      }),
+      onChange: jest.fn(),
+    });
+    const regions = duo.getState().regions;
+    expect(regions[0]?.edge).toBeNull();
+    expect(regions[1]?.edge).toBe('bottom');
+    expect(regions[2]?.edge).toBeNull();
   });
 
   it('maps unknown strings to safe values', () => {
@@ -268,6 +288,7 @@ describe('fold orientation', () => {
     frame: { x: 0, y: 0, width, height },
     margins: { top: 0, left: 0, bottom: 0, right: 0 },
     active: true,
+    edge: null,
   });
 
   it('getFoldOrientation reads the long side of the frame', () => {

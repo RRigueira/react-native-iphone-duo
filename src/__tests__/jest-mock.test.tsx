@@ -93,6 +93,7 @@ describe('jest mock (react-native-iphone-duo/jest)', () => {
       frame: { x: 1, y: 2, width: 3, height: 4 },
       margins: { top: 0, left: 0, bottom: 0, right: 0 },
       active: true,
+      edge: null,
     };
 
     renderer.act(() => {
@@ -108,6 +109,7 @@ describe('jest mock fold orientation', () => {
     frame: { x: 0, y: 0, width, height },
     margins: { top: 0, left: 0, bottom: 0, right: 0 },
     active: true,
+    edge: null,
   });
 
   beforeEach(() => mock.__reset());
