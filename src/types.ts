@@ -2,6 +2,9 @@ export type VerticalBarEdge = 'leading' | 'trailing' | 'unspecified';
 
 export type HingeStatus = 'unknown' | 'closed' | 'partiallyOpen' | 'fullyOpen';
 
+/** Which Duo screen is showing. Null until a signal identifies it. */
+export type DuoDisplay = 'cover' | 'inner';
+
 // `occlusion` regions (cameras) are covered; `division` regions (the fold)
 // split the display into usable halves.
 // Which way the fold runs. `vertical`: the display splits left and right (held
@@ -27,6 +30,9 @@ export type DuoState = {
   hingeStatus: HingeStatus;
   // Degrees, 0 closed to 180 flat. 0 when unknown.
   hingeAngle: number;
+  // Not derived from hingeStatus. The recorded simulator notes do not map
+  // `closed` to the cover or `fullyOpen` to the inner screen.
+  display: DuoDisplay | null;
   regions: ReservedRegion[];
   // Direction of the active fold, or null when there is none (the device is
   // closed or flat, or not a foldable).

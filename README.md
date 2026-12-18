@@ -88,6 +88,7 @@ type DuoState = {
   verticalBarEdge: 'leading' | 'trailing' | 'unspecified';
   hingeStatus: 'unknown' | 'closed' | 'partiallyOpen' | 'fullyOpen';
   hingeAngle: number;                      // degrees, 0 closed to 180 flat; 0 when unknown
+  display: 'cover' | 'inner' | null;       // null until a signal identifies the screen
   regions: ReservedRegion[];
   foldOrientation: 'vertical' | 'horizontal' | null;  // null: no active fold
 };
@@ -104,6 +105,7 @@ Details that are easy to get wrong:
 
 - **Units and space.** Frames are in points, relative to the app's root view, so they line up with `useWindowDimensions()`. A frame **already includes its margins** (Apple's `ReservedRegion` documentation), so do not add `margins` again.
 - **Angle.** `UIHinge.angle` is radians natively; the library converts it to degrees.
+- **Display.** `display` stays `null`. The simulator notes record the bar edge on the cover display and on the inner display; they do not say `closed` is the cover or `fullyOpen` is the inner screen. `UIHinge` only reports a status and an angle, so the hinge is not used to fill this field.
 - **Inactive regions are included.** The inner camera region is inactive until a camera is in use, and the fold region is inactive when the device is flat. Filter on `active`, or use `useFoldRegion()`.
 - **`useFoldRegion()` also requires a partially open hinge**, because UIKit can leave the fold flagged active for a moment after the hinge opens fully.
 - **Fold orientation.** A tall, narrow fold frame splits the display left and right (`'vertical'`, held like a book); a wide, short one splits it top and bottom (`'horizontal'`, held like a laptop). `foldOrientation` is `null` unless the hinge is partially open and the fold region is active.

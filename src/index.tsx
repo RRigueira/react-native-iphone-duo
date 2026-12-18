@@ -17,6 +17,7 @@ export const DEFAULT_STATE: DuoState = {
   verticalBarEdge: 'unspecified',
   hingeStatus: 'unknown',
   hingeAngle: 0,
+  display: null,
   regions: [],
   foldOrientation: null,
 };
@@ -67,6 +68,10 @@ export function _normalize(raw: NativeDuoState): DuoState {
     hingeAngle: Number.isFinite(raw.hingeAngle)
       ? (raw.hingeAngle * 180) / Math.PI
       : 0,
+    // UIHinge has status and angle only. The simulator notes record the bar
+    // edge on both the cover and the inner display, so the hinge is not a
+    // display.
+    display: null,
     regions,
     foldOrientation: fold ? getFoldOrientation(fold) : null,
   };
