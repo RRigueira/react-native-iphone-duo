@@ -1,5 +1,28 @@
 #import "IDDuoReader.h"
 
+// Smallest inset from the root bounds wins. A corner keeps the earlier edge:
+// top, then bottom, then leading, then trailing.
+static NSString *IDOcclusionEdge(CGRect frame, CGRect bounds) {
+  CGFloat top = CGRectGetMinY(frame);
+  CGFloat bottom = CGRectGetHeight(bounds) - CGRectGetMaxY(frame);
+  CGFloat leading = CGRectGetMinX(frame);
+  CGFloat trailing = CGRectGetWidth(bounds) - CGRectGetMaxX(frame);
+  CGFloat best = top;
+  NSString *edge = @"top";
+  if (bottom < best) {
+    best = bottom;
+    edge = @"bottom";
+  }
+  if (leading < best) {
+    best = leading;
+    edge = @"leading";
+  }
+  if (trailing < best) {
+    edge = @"trailing";
+  }
+  return edge;
+}
+
 @implementation IDDuoReader
 
 // With several windows or scenes (iPad windows, Split View) the first key window
@@ -79,7 +102,7 @@
         NSArray<UIViewReservedRegion *> *found =
             [view reservedRegionsOfKind:kinds[i] options:UIViewReservedRegionQueryOptionsIncludeInactive];
         for (UIViewReservedRegion *region in found) {
-          [regions addObject:@{
+          NSMutableDictionary *entry = [@{
             @"kind" : names[i],
             @"x" : @(region.frame.origin.x),
             @"y" : @(region.frame.origin.y),
@@ -90,7 +113,11 @@
             @"marginBottom" : @(region.margins.bottom),
             @"marginRight" : @(region.margins.right),
             @"active" : @(region.isActive),
-          }];
+          } mutableCopy];
+          if ([names[i] isEqualToString:@"occlusion"]) {
+            entry[@"edge"] = IDOcclusionEdge(region.frame, view.bounds);
+          }
+          [regions addObject:entry];
         }
       }
     }

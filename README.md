@@ -97,12 +97,14 @@ type ReservedRegion = {
   frame: { x: number; y: number; width: number; height: number };
   margins: { top: number; left: number; bottom: number; right: number };
   active: boolean;
+  edge: 'top' | 'bottom' | 'leading' | 'trailing' | null;  // occlusion only; null on a fold
 };
 ```
 
 Details that are easy to get wrong:
 
 - **Units and space.** Frames are in points, relative to the app's root view, so they line up with `useWindowDimensions()`. A frame **already includes its margins** (Apple's `ReservedRegion` documentation), so do not add `margins` again.
+- **Occlusion edge.** An occlusion's `edge` is the root edge it sits closest to. A corner keeps `top`, then `bottom`, then `leading`, then `trailing`. A fold's `edge` is `null`.
 - **Angle.** `UIHinge.angle` is radians natively; the library converts it to degrees.
 - **Inactive regions are included.** The inner camera region is inactive until a camera is in use, and the fold region is inactive when the device is flat. Filter on `active`, or use `useFoldRegion()`.
 - **`useFoldRegion()` also requires a partially open hinge**, because UIKit can leave the fold flagged active for a moment after the hinge opens fully.

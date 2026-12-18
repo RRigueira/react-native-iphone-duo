@@ -7,6 +7,7 @@ import type {
   FoldOrientation,
   HingeStatus,
   ReservedRegion,
+  RootEdge,
   VerticalBarEdge,
 } from './types';
 
@@ -23,6 +24,12 @@ export const DEFAULT_STATE: DuoState = {
 
 const EDGES: readonly VerticalBarEdge[] = ['leading', 'trailing'];
 const HINGES: readonly HingeStatus[] = ['closed', 'partiallyOpen', 'fullyOpen'];
+const ROOT_EDGES: readonly RootEdge[] = [
+  'top',
+  'bottom',
+  'leading',
+  'trailing',
+];
 
 // The fold runs along the long side of its region: a tall, narrow frame splits
 // the display left and right, a wide, short one splits it top and bottom.
@@ -55,6 +62,10 @@ export function _normalize(raw: NativeDuoState): DuoState {
       right: r.marginRight,
     },
     active: r.active === true,
+    edge:
+      r.kind === 'division'
+        ? null
+        : (ROOT_EDGES.find((edge) => edge === r.edge) ?? null),
   }));
   const fold = _activeFold(regions, hingeStatus);
 
