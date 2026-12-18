@@ -1,3 +1,4 @@
+import type { DuoLayout, WindowSize } from '../src/layout';
 import type { DuoState, FoldOrientation, ReservedRegion } from '../src/types';
 
 export type MockDuoState = DuoState;
@@ -15,6 +16,8 @@ export declare function useVerticalBarSide(): 'left' | 'right' | null;
 export declare function useFoldRegion(): ReservedRegion | null;
 
 export declare function getFoldOrientation(region: ReservedRegion): FoldOrientation;
+
+export declare function getDuoLayout(state: DuoState, windowSize: WindowSize): DuoLayout;
 
 export declare function __setState(partial: Partial<DuoState>): void;
 

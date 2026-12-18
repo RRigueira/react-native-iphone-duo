@@ -66,8 +66,8 @@ function Layout() {
 
 Typical uses:
 
-- **Put your own bar where the system puts its bars.** Use `useVerticalBarSide()` for the side. The system reserves a strip along that edge for its status area and cameras, so start your bar below the lowest active `occlusion` region that overlaps the strip.
-- **Keep a floating control off the fold.** While `useFoldRegion()` returns a region, clamp the control to one side of `region.frame`. `foldOrientation` tells you whether that means left/right (`'vertical'`) or above/below (`'horizontal'`).
+- **Put your own bar where the system puts its bars.** `getDuoLayout(state, window).occlusionToClear` is the lowest active `occlusion` that sits on the bar edge. Start your bar below that frame. `leading` is the left edge of `window`.
+- **Keep a floating control off the fold.** `getDuoLayout(state, window).foldSide` is the larger pane (`'left'` / `'right'` or `'above'` / `'below'`). Equal panes go left or above. It is `null` when there is no active fold.
 - **Know when the device is a foldable.** `hingeStatus !== 'unknown'`, or `regions.length > 0`. `isSupported` only says the OS has the APIs.
 
 ## API reference
@@ -79,6 +79,7 @@ useIphoneDuo(): DuoState                   // the snapshot as a hook
 useVerticalBarSide(): 'left' | 'right' | null
 useFoldRegion(): ReservedRegion | null     // the active fold region, or null
 getFoldOrientation(region): 'vertical' | 'horizontal'
+getDuoLayout(state, window): DuoLayout     // occlusion to clear, and the larger fold pane
 DEFAULT_STATE: DuoState                    // the inert value used when unsupported
 ```
 

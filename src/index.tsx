@@ -2,6 +2,9 @@ import { useSyncExternalStore } from 'react';
 
 import native from './NativeIphoneDuo';
 import type { NativeDuoState } from './NativeIphoneDuo';
+
+export { getDuoLayout } from './layout';
+export type { DuoLayout, FoldSide, WindowSize } from './layout';
 import type {
   DuoState,
   FoldOrientation,
