@@ -107,7 +107,7 @@ Details that are easy to get wrong:
 - **Inactive regions are included.** The inner camera region is inactive until a camera is in use, and the fold region is inactive when the device is flat. Filter on `active`, or use `useFoldRegion()`.
 - **`useFoldRegion()` also requires a partially open hinge**, because UIKit can leave the fold flagged active for a moment after the hinge opens fully.
 - **Fold orientation.** A tall, narrow fold frame splits the display left and right (`'vertical'`, held like a book); a wide, short one splits it top and bottom (`'horizontal'`, held like a laptop). `foldOrientation` is `null` unless the hinge is partially open and the fold region is active.
-- **`leading` / `trailing`** map to `left` / `right` in left-to-right layouts. Right-to-left is not verified (see Known gaps).
+- **`leading` / `trailing`** map to `left` / `right`. `leading` stays left: the UIKit header does not say the value follows layout direction, and bars stay on the same hardware side, so this does not flip with `I18nManager.isRTL`.
 - **Lazy start.** The native observer starts on the first `getState()` or `subscribe()` call, which the hooks make for you.
 - **Stable snapshot.** The same object is returned until the native side emits a change, so the hooks do not re-render needlessly.
 
@@ -189,7 +189,7 @@ Not implemented. Every call returns the inert defaults.
 ## Known gaps
 
 - Only verified on the iPhone Duo **simulator**, not on a physical device.
-- Right-to-left: Apple says bars stay on the same hardware side; the `left` / `right` mapping here is not verified in RTL.
+- `leading` stays left and `trailing` stays right. The mapping does not use `I18nManager.isRTL`, because the bar stays on the same hardware side.
 - No Android implementation, no example app.
 
 ## Contributing
