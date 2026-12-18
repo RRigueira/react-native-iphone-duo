@@ -123,10 +123,8 @@ describe('getDuoLayout', () => {
       frame: { x: 200, y: 0, width: 40, height: 600 },
     });
     expect(
-      getDuoLayout(
-        state({ hingeStatus: 'fullyOpen', regions: [fold] }),
-        WINDOW
-      ).foldSide
+      getDuoLayout(state({ hingeStatus: 'fullyOpen', regions: [fold] }), WINDOW)
+        .foldSide
     ).toBeNull();
   });
 
