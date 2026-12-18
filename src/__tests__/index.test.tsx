@@ -186,7 +186,14 @@ describe('with the native module', () => {
     expect(region).toBeNull();
   });
 
-  it('maps leading edge to the left bar side', () => {
+  it('keeps leading on the left even when I18nManager.isRTL is set', () => {
+    jest.doMock('react-native', () => {
+      const actual = jest.requireActual('react-native');
+      return {
+        ...actual,
+        I18nManager: { ...actual.I18nManager, isRTL: true },
+      };
+    });
     const { duo, React, renderer } = _load({
       getState: () => ({ ...RAW, verticalBarEdge: 'leading' }),
       onChange: jest.fn(),
@@ -200,6 +207,7 @@ describe('with the native module', () => {
       renderer.create(React.createElement(Probe));
     });
     expect(side).toBe('left');
+    jest.dontMock('react-native');
   });
 
   it('useIphoneDuo returns the cached snapshot', () => {

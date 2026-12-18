@@ -42,6 +42,7 @@ function useIphoneDuo() {
   return useSyncExternalStore(subscribe, getState, getState);
 }
 
+// `leading` stays left. Do not flip this with I18nManager.isRTL.
 function useVerticalBarSide() {
   const { verticalBarEdge } = useIphoneDuo();
   if (verticalBarEdge === 'leading') {

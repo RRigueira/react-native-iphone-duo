@@ -115,8 +115,9 @@ export function useIphoneDuo(): DuoState {
 }
 
 // Physical side of the vertical bar, or null when the system has no preference.
-// Resolved in LTR: `leading` is left. RTL is unverified, the HIG says bars stay
-// on the same hardware side there.
+// UIVerticalBarEdge.h names the values leading and trailing and does not say
+// they follow the app's layout direction. Bars stay on the same hardware side,
+// so `leading` stays left. This does not read I18nManager.isRTL.
 export function useVerticalBarSide(): 'left' | 'right' | null {
   const { verticalBarEdge } = useIphoneDuo();
   if (verticalBarEdge === 'leading') {
